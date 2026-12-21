@@ -113,8 +113,8 @@ export default function Footer() {
             onClick={() => setShowCredits(true)}
             variant="outline"
             size="xs"
+            w="xs"
             maxW="80vw"
-            px="32"
             colorPalette={"teal"}
           >
             Show credits
