@@ -8,7 +8,10 @@ html {
 
 @media print {
   html {
-    background: none;
+    /* The app forces dark mode, which Safari and all iOS browsers would
+       otherwise use as the paper color. !important beats its inline style. */
+    color-scheme: light !important;
+    background: white;
   }
 
   [data-scope="toast"] {
