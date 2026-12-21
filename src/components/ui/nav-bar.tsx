@@ -35,6 +35,7 @@ export default function NavBar() {
         background="night.900"
         color="white"
         mb={2}
+        _print={{ display: "none" }}
       >
         <Box overflow="auto" py={2}>
           <VStack alignItems={"flex-start"} gap={0} float="left">
@@ -93,7 +94,12 @@ export default function NavBar() {
       location !== "/glossary/search" &&
       location !== "/rulebooks" &&
       location !== "/products" ? (
-        <Container mt="-1" height="0" overflow="visible">
+        <Container
+          mt="-1"
+          height="0"
+          overflow="visible"
+          _print={{ display: "none" }}
+        >
           <Button
             onClick={() => router.history.back()}
             size="xs"

@@ -17,7 +17,7 @@ export default function Footer() {
   const [showCredits, setShowCredits] = useState(false);
 
   return (
-    <Container fontSize="sm" my={8} as="footer">
+    <Container fontSize="sm" my={8} as="footer" _print={{ display: "none" }}>
       <Separator />
 
       <VStack alignItems={"center"} gap={0} my={8}>

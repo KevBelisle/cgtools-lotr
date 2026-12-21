@@ -7,6 +7,7 @@ import {
   kysely,
   type CardBaseQueryResult,
 } from "@/lotr/database-schema";
+import { PrintChecklist } from "@/lotr/display/print-checklist";
 import sphereData from "@/lotr/display/sphere-data";
 import { expansionIcons } from "@/lotr/expansion-icons";
 import type { Card as GameCard, RuleBook } from "@/lotr/lotr-schema";
@@ -15,6 +16,7 @@ import execCompiledQuery from "@/sqljs/exec-compiled-query";
 import {
   Alert,
   Box,
+  Button,
   Container,
   Grid,
   GridItem,
@@ -29,6 +31,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { jsonArrayFrom } from "kysely/helpers/sqlite";
 import { memo, ReactNode, useContext, useMemo, useState } from "react";
+import { LuPrinter } from "react-icons/lu";
 
 export const Route = createFileRoute("/products/$product-code")({
   component: RouteComponent,
@@ -577,107 +580,120 @@ function RouteComponent() {
   if (cardRows[columnBreak].key?.endsWith("-BACK")) columnBreak += 1;
 
   return (
-    <Container display="flex" py={8} gap={8} flexDirection={"column"}>
-      <Box
-        as="header"
-        display={"flex"}
-        flexDirection="column"
-        gap={4}
-        md={{ flexDirection: "row", alignItems: "flex-end" }}
+    <>
+      <Container
+        display="flex"
+        py={8}
+        gap={8}
+        flexDirection={"column"}
+        _print={{ display: "none" }}
       >
-        <Image
-          objectFit="contain"
-          alignSelf="flex-start"
-          src={`./product-images/${product.Code.toLowerCase()}_main.png`}
-          aspectRatio={1}
-          padding={2}
-          width="100%"
-          maxH="300px"
-          flexGrow={0}
-          md={{ width: "300px", maxHeight: "300px" }}
-        />
         <Box
           as="header"
           display={"flex"}
           flexDirection="column"
           gap={4}
-          flexGrow={1}
+          md={{ flexDirection: "row", alignItems: "flex-end" }}
         >
-          <Heading
-            fontFamily="ringbearer"
-            size="4xl"
-            fontWeight="normal"
-            textWrap="balance"
-          >
-            {ProductIcon ? (
-              <>
-                <ProductIcon
-                  width="1.4em"
-                  height="1.4em"
-                  style={{ display: "inline-block" }}
-                />{" "}
-              </>
-            ) : null}
-            {product.Name}
-          </Heading>
-          <HStack wrap="wrap">
-            <Tag size="lg">
-              Aka: {product.Code}, {product.Abbreviation}
-            </Tag>
-            <Tag size="lg">{product.Type}</Tag>
-            <Tag size="lg">Cycle: {product.Cycle}</Tag>
-            <Tag size="lg">{product.FirstReleased}</Tag>
-          </HStack>
-
-          <SimpleGrid gap={4} columns={{ base: 1, xl: 2 }}>
-            {product.RuleBooks.map((rulebook) => (
-              <RulebookLink key={rulebook.Filename} rulebook={rulebook} />
-            ))}
-          </SimpleGrid>
-          {cardNotice}
-        </Box>
-      </Box>
-
-      <Alert.Root
-        status="info"
-        colorPalette={"sand"}
-        variant="surface"
-        p={"1px"}
-        pl={4}
-        display="flex"
-        justifyContent="flex-end"
-        alignItems="center"
-        alignSelf="flex-end"
-        width="fit-content"
-        mb={-4}
-      >
-        <Text>View as: </Text>
-        <DisplaySelect showLabel={true} size="sm" />
-      </Alert.Root>
-
-      {displayOption.name === "Card list" ? (
-        <Grid
-          templateColumns="repeat(1, max-content max-content 1fr)"
-          templateRows="auto"
-          lg={{
-            gridTemplateColumns: "repeat(2, max-content max-content 1fr)",
-            gridTemplateRows: `repeat(${columnBreak}, auto)`,
-            gridAutoFlow: "column",
-          }}
-          gapX={2}
-          gapY={2}
-          alignItems="baseline"
-        >
-          {cardRows}
-        </Grid>
-      ) : (
-        <SimpleGrid gap="6" minChildWidth={displayOption.minWidth ?? "450px"}>
-          <MemoizedCardResults
-            cards={cards}
-            highlightedCardSlugs={highlightedCardSlugs}
+          <Image
+            objectFit="contain"
+            alignSelf="flex-start"
+            src={`./product-images/${product.Code.toLowerCase()}_main.png`}
+            aspectRatio={1}
+            padding={2}
+            width="100%"
+            maxH="300px"
+            flexGrow={0}
+            md={{ width: "300px", maxHeight: "300px" }}
           />
-        </SimpleGrid>
-      )}
-    </Container>
+          <Box
+            as="header"
+            display={"flex"}
+            flexDirection="column"
+            gap={4}
+            flexGrow={1}
+          >
+            <Heading
+              fontFamily="ringbearer"
+              size="4xl"
+              fontWeight="normal"
+              textWrap="balance"
+            >
+              {ProductIcon ? (
+                <>
+                  <ProductIcon
+                    width="1.4em"
+                    height="1.4em"
+                    style={{ display: "inline-block" }}
+                  />{" "}
+                </>
+              ) : null}
+              {product.Name}
+            </Heading>
+            <HStack wrap="wrap">
+              <Tag size="lg">
+                Aka: {product.Code}, {product.Abbreviation}
+              </Tag>
+              <Tag size="lg">{product.Type}</Tag>
+              <Tag size="lg">Cycle: {product.Cycle}</Tag>
+              <Tag size="lg">{product.FirstReleased}</Tag>
+            </HStack>
+
+            <SimpleGrid gap={4} columns={{ base: 1, xl: 2 }}>
+              {product.RuleBooks.map((rulebook) => (
+                <RulebookLink key={rulebook.Filename} rulebook={rulebook} />
+              ))}
+            </SimpleGrid>
+            {cardNotice}
+          </Box>
+        </Box>
+
+        <HStack justifyContent="flex-end" wrap="wrap" gap={4} mb={-4}>
+          <Button size="sm" variant="surface" onClick={() => window.print()}>
+            <LuPrinter /> Print as a checklist
+          </Button>
+          <Alert.Root
+            status="info"
+            colorPalette={"sand"}
+            variant="surface"
+            p={"1px"}
+            pl={4}
+            display="flex"
+            justifyContent="flex-end"
+            alignItems="center"
+            width="fit-content"
+          >
+            <Text>View as: </Text>
+            <DisplaySelect showLabel={true} size="sm" />
+          </Alert.Root>
+        </HStack>
+
+        {displayOption.name === "Card list" ? (
+          <Grid
+            templateColumns="repeat(1, max-content max-content 1fr)"
+            templateRows="auto"
+            lg={{
+              gridTemplateColumns: "repeat(2, max-content max-content 1fr)",
+              gridTemplateRows: `repeat(${columnBreak}, auto)`,
+              gridAutoFlow: "column",
+            }}
+            gapX={2}
+            gapY={2}
+            alignItems="baseline"
+          >
+            {cardRows}
+          </Grid>
+        ) : (
+          <SimpleGrid gap="6" minChildWidth={displayOption.minWidth ?? "450px"}>
+            <MemoizedCardResults
+              cards={cards}
+              highlightedCardSlugs={highlightedCardSlugs}
+            />
+          </SimpleGrid>
+        )}
+      </Container>
+
+      <PrintChecklist product={product} cards={cards} />
+    </>
   );
 }
