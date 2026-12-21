@@ -446,8 +446,19 @@ function ReprintedCardsNotice({
             {isRepackage ? " original releases" : " repackaged content"}.
           </Text>
           {reprintedCardCount >= 1 ? <Separator my={4} /> : null}
-          <Box columns="auto 24rem">
-            <List.Root variant="marker" ml={4} gap="1">
+          <Box
+            columns="auto 24rem"
+            css={{
+              // Chakra's lists are flex containers, which Safari cuts through
+              // when it splits them across columns
+              "& ul": { display: "block" },
+              "& li:not(:has(li))": { breakInside: "avoid" },
+              // Space below each item, as Safari keeps margins at the top of a column
+              "& li": { paddingBottom: 1 },
+              "& li > ul": { marginTop: 1 },
+            }}
+          >
+            <List.Root variant="marker" ml={4}>
               {sortedGroupedReprintedCardList!.map((group, index) => {
                 const children = group!
                   .sort((a, b) => b.count - a.count)
@@ -455,11 +466,7 @@ function ReprintedCardsNotice({
                     return hightlightedProductCodes.some(
                       (code) => code === item.ProductCode,
                     ) ? (
-                      <List.Item
-                        key={item.Name}
-                        breakAfter="avoid"
-                        _last={{ breakAfter: "auto" }}
-                      >
+                      <List.Item key={item.Name}>
                         <Text
                           onClick={() => setHighlightedProductCodes([])}
                           fontWeight="semibold"
@@ -480,11 +487,7 @@ function ReprintedCardsNotice({
                         </Text>
                       </List.Item>
                     ) : (
-                      <List.Item
-                        key={item.Name}
-                        breakAfter="avoid"
-                        _last={{ breakAfter: "auto" }}
-                      >
+                      <List.Item key={item.Name}>
                         <Text
                           onClick={() =>
                             setHighlightedProductCodes([item.ProductCode])
