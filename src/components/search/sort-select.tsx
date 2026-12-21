@@ -63,7 +63,6 @@ export function OrderSelect({
       collection={sortOptionsCollection}
       size="sm"
       width="auto"
-      marginInlineEnd={"-2px"}
       value={[sortOrder as string]}
       onValueChange={onValueChange}
     >

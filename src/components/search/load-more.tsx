@@ -10,8 +10,6 @@ export function LoadMore({
   total: number;
   onLoadMore: () => void;
 }) {
-  if (total === 0) return null;
-
   const nextCount = Math.min(PAGE_SIZE, total - shown);
 
   return (
@@ -31,7 +29,7 @@ export function LoadMore({
         </Button>
       ) : (
         <Text fontSize="sm" color="night.300">
-          {total} {total === 1 ? "card" : "cards"} found
+          {total || "No"} {total === 1 ? "card" : "cards"} found
         </Text>
       )}
     </Box>

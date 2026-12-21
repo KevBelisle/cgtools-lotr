@@ -1,6 +1,7 @@
 import {
   Button,
   createListCollection,
+  IconButton,
   IconButtonProps,
   Portal,
   Select,
@@ -22,9 +23,22 @@ function SelectTrigger({
   const select = useSelectContext();
   const Icon = displayOption.icon;
 
+  if (!showLabel) {
+    return (
+      <IconButton
+        size="lg"
+        variant="subtle"
+        {...select.getTriggerProps()}
+        {...props}
+      >
+        <Icon />
+      </IconButton>
+    );
+  }
+
   return (
     <Button size="lg" variant="subtle" {...select.getTriggerProps()} {...props}>
-      <Icon /> {showLabel ? displayOption.name : null}
+      <Icon /> {displayOption.name}
     </Button>
   );
 }

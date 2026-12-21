@@ -111,6 +111,7 @@ export const CardSearch = ({
             borderRightWidth="2px"
             borderRightStyle="solid"
             borderRightColor="sand.500"
+            marginEnd="0!" // Keep the filter button from overlapping the border
             alignSelf="stretch"
             borderBottomLeftRadius={4}
             backgroundColor={RCOOnlyFilter.checked ? "teal.800" : "night.800"}
@@ -123,6 +124,9 @@ export const CardSearch = ({
                 size="lg"
                 variant="subtle"
                 background="transparent"
+                borderRadius={0}
+                _hover={{ background: "night.700" }}
+                _expanded={{ background: "night.700" }}
               >
                 {activeFiltersCount == 0 ? (
                   <LuFilter />
@@ -159,8 +163,19 @@ export const CardSearch = ({
               </Popover.Positioner>
             </Portal>
           </Popover.Root>
-          <OrderSelect background="transparent" />
-          <DisplaySelect background="transparent" />
+          <OrderSelect
+            background="transparent"
+            borderRadius={0}
+            _hover={{ background: "night.700" }}
+            _expanded={{ background: "night.700" }}
+          />
+          <DisplaySelect
+            background="transparent"
+            borderRadius={0}
+            borderBottomRightRadius={4} // Follow the rounded corner of the bar
+            _hover={{ background: "night.700" }}
+            _expanded={{ background: "night.700" }}
+          />
         </Group>
       </Container>
       <Container my={16}>
