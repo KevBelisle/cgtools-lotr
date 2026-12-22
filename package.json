@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite --port 5173",
     "build": "vite build && tsc --noEmit",
+    "update-search": "node --disable-warning=ExperimentalWarning scripts/update-search-columns.mjs",
     "serve": "vite build && vite preview",
     "start": "vite",
     "postinstall": "cp ./node_modules/sql.js/dist/sql-wasm.wasm ./src/sqljs/sql-wasm.wasm",
