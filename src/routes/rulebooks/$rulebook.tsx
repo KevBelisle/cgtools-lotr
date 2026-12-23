@@ -70,6 +70,7 @@ const markdownComponents = {
   h1: (props: any) => <Heading as="h1" size="2xl" mb={6} {...props} />,
   h2: (props: any) => <Heading as="h2" size="xl" mb={4} mt={6} {...props} />,
   h3: (props: any) => <Heading as="h3" size="lg" mb={4} mt={6} {...props} />,
+  h4: (props: any) => <Heading as="h4" size="md" mb={2} mt={6} {...props} />,
   p: (props: any) => <Text fontSize="lg" mb={4} {...props} />,
   ul: (props: any) => (
     <List.Root as="ul" fontSize="lg" mb={4} pl={8} {...props} />
@@ -84,7 +85,7 @@ function RouteComponent() {
   const { markdown, rulebook } = Route.useLoaderData();
   const product = rulebook.Product;
 
-  const ProductIcon = product.ExpansionSymbol
+  const ProductIcon = product?.ExpansionSymbol
     ? expansionIcons[product.ExpansionSymbol]
     : null;
 
@@ -121,12 +122,16 @@ function RouteComponent() {
                 />{" "}
               </>
             ) : null}
-            <Link
-              to="/products/$product-code"
-              params={{ "product-code": product.Code }}
-            >
-              {product.Name}
-            </Link>
+            {product ? (
+              <Link
+                to="/products/$product-code"
+                params={{ "product-code": product.Code }}
+              >
+                {product.Name}
+              </Link>
+            ) : (
+              "General Documents"
+            )}
           </Box>
         </Card.Header>
         <Card.Body>
