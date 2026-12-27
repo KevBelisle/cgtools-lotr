@@ -39,7 +39,14 @@ export default function NavBar() {
       >
         <Box overflow="auto" py={2}>
           <VStack alignItems={"flex-start"} gap={0} float="left">
-            <Link to="/cards/search" search={{ query: "" }}>
+            <Link
+              // from="/" on the navbar links: the delayed hover preload can run
+              // after a quick click has left the page. The default "from" (that
+              // page) is then gone, which fails with "Invariant failed"
+              from="/"
+              to="/cards/search"
+              search={{ query: "" }}
+            >
               <Heading as="h1">{config.gameName}</Heading>
               <Heading as="h2" size="xs" fontWeight={200}>
                 by CardGame.Tools
@@ -48,6 +55,7 @@ export default function NavBar() {
           </VStack>
           <HStack gap={4} float="right" height="46px" marginRight="1px">
             <CustomButtonLink
+              from="/"
               to="/cards/search"
               search={{ query: "" }}
               size="xs"
@@ -59,6 +67,7 @@ export default function NavBar() {
             <CustomButtonLink
               to="/products"
               search={{ query: "" }}
+              from="/"
               size="xs"
               variant={"surface"}
               preload={"intent"}
@@ -74,12 +83,18 @@ export default function NavBar() {
               <Menu.Positioner>
                 <Menu.Content>
                   <Menu.Item asChild value="glossary" cursor="pointer">
-                    <Link to="/glossary/search" search={{ query: "" }}>
+                    <Link
+                      from="/"
+                      to="/glossary/search"
+                      search={{ query: "" }}
+                    >
                       Glossary
                     </Link>
                   </Menu.Item>
                   <Menu.Item asChild value="rulebooks" cursor="pointer">
-                    <Link to="/rulebooks">Rulebooks</Link>
+                    <Link from="/" to="/rulebooks">
+                      Rulebooks
+                    </Link>
                   </Menu.Item>
                 </Menu.Content>
               </Menu.Positioner>
