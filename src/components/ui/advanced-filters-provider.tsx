@@ -16,7 +16,8 @@ export const SearchFilterContext = createContext<SearchFilterContextType>([
 
 export function SearchFilterProvider({ children }: PropsWithChildren<unknown>) {
   const [searchFilters, setSearchFilters] = usePersistedState<SearchFilterType>(
-    "SearchFilterContext",
+    // The options are saved with the values: rename this when they change
+    "SearchFilterContext2",
     defaultSearchFilters,
   );
 

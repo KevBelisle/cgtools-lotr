@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import { CardSearch } from "@/components/pages/card-search";
 import { PAGE_SIZE, useLoadMore } from "@/components/search/use-load-more";
+import { cleanSearchText, cleanSearchTitle } from "@/lotr/clean-search-text";
 import { cardBaseQuery, CardBaseQueryResult } from "@/lotr/database-schema";
 import { Card, lotrCardFromCardBaseQuery } from "@/lotr/lotr-schema";
 import execCompiledQuery from "@/sqljs/exec-compiled-query";
@@ -67,8 +68,8 @@ export const Route = createFileRoute("/cards/search/")({
           if (filter.value) {
             filteredQuery = filteredQuery.where((eb) =>
               eb.or([
-                eb(frontColumn, "like", `%${filter.value}%`),
-                eb(backColumn, "like", `%${filter.value}%`),
+                eb(frontColumn, "like", `%${cleanSearchText(filter.value!)}%`),
+                eb(backColumn, "like", `%${cleanSearchText(filter.value!)}%`),
               ]),
             );
           }
@@ -126,8 +127,8 @@ export const Route = createFileRoute("/cards/search/")({
     if (titleSearch) {
       filteredQuery = filteredQuery.where((eb) =>
         eb.or([
-          eb("f.Search_Title", "like", `%${titleSearch}%`),
-          eb("b.Search_Title", "like", `%${titleSearch}%`),
+          eb("f.Search_Title", "like", `%${cleanSearchTitle(titleSearch)}%`),
+          eb("b.Search_Title", "like", `%${cleanSearchTitle(titleSearch)}%`),
         ]),
       );
     }

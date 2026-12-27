@@ -14,6 +14,11 @@ import { useCallback, useState } from "react";
 import { LuChevronDown, LuChevronUp } from "react-icons/lu";
 import { MultiselectFilterType, SearchFilterType } from "./types.tsx";
 
+/** "PlayerSideQuest" in the database is shown as "Player Side Quest". */
+function optionLabel(option: string) {
+  return option.replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
 function Dropdown({
   id,
   filter,
@@ -25,7 +30,7 @@ function Dropdown({
 }) {
   const options = createListCollection({
     items: filter.options.map((option) => ({
-      label: option,
+      label: optionLabel(option),
       value: option,
     })),
   });
@@ -122,7 +127,7 @@ function CheckboxList({
             <CheckboxCard.HiddenInput />
             <CheckboxCard.Control>
               <CheckboxCard.Content>
-                <CheckboxCard.Label>{option}</CheckboxCard.Label>
+                <CheckboxCard.Label>{optionLabel(option)}</CheckboxCard.Label>
               </CheckboxCard.Content>
               <CheckboxCard.Indicator />
             </CheckboxCard.Control>
@@ -158,7 +163,9 @@ export function MultiselectFilter({
               <Text color="night.100" as="span">
                 {filter.label}
               </Text>{" "}
-              {filter.value ? <Em>({filter.value!.join(", ")})</Em> : null}
+              {filter.value ? (
+                <Em>({filter.value.map(optionLabel).join(", ")})</Em>
+              ) : null}
             </Text>
             {open ? (
               <LuChevronUp style={{ flexShrink: 0 }} />
